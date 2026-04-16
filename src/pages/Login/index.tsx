@@ -1,6 +1,6 @@
 import { useState, useContext } from "react";
 import { AuthContext } from "../../contexts/AuthContext";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Truck } from "lucide-react"; // 👈 Truck para logística
 import * as S from "./styles";
 import { useNavigate } from "react-router-dom";
 
@@ -16,11 +16,10 @@ export function Login() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setCarregando(true);
-
     try {
       await signIn({ phone, password });
       navigate("/");
-    } catch (err) {
+    } catch {
     } finally {
       setCarregando(false);
     }
@@ -31,6 +30,11 @@ export function Login() {
       <S.Overlay />
       <S.LoginContainer>
         <S.LoginHeader>
+          <S.SystemBadge>
+            <Truck size={14} />
+            Gestão de Logística
+          </S.SystemBadge>
+
           <h2>EasyIce System</h2>
           <p>Entre com suas credenciais para acessar</p>
         </S.LoginHeader>

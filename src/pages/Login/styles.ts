@@ -22,7 +22,20 @@ export const Overlay = styled.div`
   backdrop-filter: blur(12px);
   z-index: 20000;
 `;
-
+export const SystemBadge = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #3b82f6;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 15px;
+  border-radius: 999px;
+  margin-bottom: 25px;
+  letter-spacing: 0.03em;
+`;
 export const LoginContainer = styled.div`
   background: ${(props) => props.theme.colors.background};
   width: 90%;
