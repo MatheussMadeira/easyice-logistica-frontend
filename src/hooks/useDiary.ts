@@ -90,7 +90,8 @@ export function useDiary() {
   const closeDiary = async (
     diaryId: string,
     kmEnd: number,
-    closingDriverId?: string
+    closingDriverId?: string,
+    horimetroEnd?: number
   ) => {
     setSubmitting(true);
     try {
@@ -98,6 +99,7 @@ export function useDiary() {
         kmEnd,
         date: new Date(),
         ...(closingDriverId && { closingDriverId }),
+        ...(horimetroEnd !== undefined && { horimetroEnd }), 
       });
       Toast.fire({ icon: "success", title: "Viagem finalizada!" });
       setActiveDiary(null);
@@ -151,8 +153,8 @@ export function useDiary() {
       setActiveDiary(null);
       setExpenses([]);
     },
-    loadDiary, 
-    uploadReceipt, 
+    loadDiary,
+    uploadReceipt,
     openDiary,
     addExpense,
     closeDiary,

@@ -20,6 +20,11 @@ const DEFAULT_DATA: VehicleFormData = {
   maintenanceIntervalKm: "",
   concludeMaintenance: "false",
   maintenanceOverride: "false",
+  hasHorimetro: "false",
+  currentHorimetro: "0",
+  nextMaintenanceHorimetro: "0",
+  concludeMaintenanceHorimetro: "false",
+  horimetroInterval: "0",
 };
 
 export function VehiclesPage() {
@@ -45,6 +50,11 @@ export function VehiclesPage() {
     maintenanceIntervalKm: v.maintenanceIntervalKm?.toString() ?? "0",
     concludeMaintenance: "false",
     maintenanceOverride: v.maintenanceOverride ? "true" : "false",
+    hasHorimetro: v.hasHorimetro ? "true" : "false",
+    currentHorimetro: v.currentHorimetro?.toString() ?? "0",
+    nextMaintenanceHorimetro: v.nextMaintenanceHorimetro?.toString() ?? "0",
+    concludeMaintenanceHorimetro: "false",
+    horimetroInterval: "0",
   }));
 
   // ── Derivações ──────────────────────────────

@@ -24,6 +24,8 @@ const DEFAULT_CATALOG: CatalogFormData = {
   vehicleId: "",
   periodicityKm: "",
   periodicityDays: "",
+  periodicityHorimetro: "",
+  tipoPeriodicidade: "KM",
 };
 export function MaintenancesPage() {
   const [activeTab, setActiveTab] = useState<"records" | "catalog">("records");
@@ -54,8 +56,15 @@ export function MaintenancesPage() {
     (item) => ({
       description: item.description,
       vehicleId: item.vehicleId?._id ?? "",
+      tipoPeriodicidade:
+        item.periodicityHorimetro > 0
+          ? "HORIMETRO"
+          : item.periodicityDays > 0
+          ? "DIAS"
+          : "KM",
       periodicityKm: item.periodicityKm?.toString() ?? "",
       periodicityDays: item.periodicityDays?.toString() ?? "",
+      periodicityHorimetro: item.periodicityHorimetro?.toString() ?? "",
     })
   );
 

@@ -62,5 +62,10 @@ export const GlobalStyle = createGlobalStyle`
   ::-webkit-scrollbar-track {
     background: transparent;
   }
+  @media (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px !important; 
+  }
+}
   
 `;

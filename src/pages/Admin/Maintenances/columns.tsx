@@ -27,6 +27,7 @@ export interface MaintenanceItem {
   vehicleId: { _id: string; plate: string; vehicleModel: string };
   periodicityKm: number;
   periodicityDays: number;
+  periodicityHorimetro: number;
   active: boolean;
 }
 
@@ -96,14 +97,67 @@ export const getCatalogColumns = (
   },
   {
     key: "periodicityKm",
-    label: "Periodicidade (KM)",
-    render: (row) => (row.periodicityKm ? renderKm(row.periodicityKm) : "—"),
-  },
-  {
-    key: "periodicityDays",
-    label: "Periodicidade (Dias)",
-    render: (row) =>
-      row.periodicityDays ? `${row.periodicityDays} dias` : "—",
+    label: "Periodicidade",
+    render: (row) => {
+      if (row.periodicityHorimetro > 0)
+        return (
+          <span>
+            <span
+              style={{
+                fontSize: "14px",
+                fontWeight: 600,
+                padding: "2px 8px",
+                borderRadius: "999px",
+                background: "rgba(168,85,247,0.1)",
+                color: "#a855f7",
+                marginRight: "12px",
+              }}
+            >
+              Horímetro
+            </span>
+            {row.periodicityHorimetro}h
+          </span>
+        );
+      if (row.periodicityDays > 0)
+        return (
+          <span>
+            <span
+              style={{
+                fontSize: "11px",
+                fontWeight: 600,
+                padding: "2px 8px",
+                borderRadius: "999px",
+                background: "rgba(245,158,11,0.1)",
+                color: "#f59e0b",
+                marginRight: "6px",
+              }}
+            >
+              Dias
+            </span>
+            {row.periodicityDays} dias
+          </span>
+        );
+      if (row.periodicityKm > 0)
+        return (
+          <span>
+            <span
+              style={{
+                fontSize: "11px",
+                fontWeight: 600,
+                padding: "2px 8px",
+                borderRadius: "999px",
+                background: "rgba(59,130,246,0.1)",
+                color: "#3b82f6",
+                marginRight: "6px",
+              }}
+            >
+              KM
+            </span>
+            {renderKm(row.periodicityKm)}
+          </span>
+        );
+      return <span style={{ color: "#52525b" }}>—</span>;
+    },
   },
   {
     key: "active",

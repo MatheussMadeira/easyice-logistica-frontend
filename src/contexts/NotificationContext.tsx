@@ -54,9 +54,9 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
   const { signed, user } = useAuth();
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState(false);
-  const isFetching = useRef(false);
+  const eventSourceRef = useRef<EventSource | null>(null);
+
   const fetchStats = useCallback(async () => {
-    if (!signed || isFetching.current) return;
     if (!signed) return;
     setLoading(true);
     try {
@@ -65,8 +65,33 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
     } catch {
     } finally {
       setLoading(false);
-      isFetching.current = false; 
     }
+  }, [signed]);
+
+  useEffect(() => {
+    if (!signed) return;
+    fetchStats();
+    const token = localStorage.getItem("@EasyIce:token");
+    const base = api.defaults.baseURL ?? "http://localhost:3333/api";
+    const url = `${base}/dashboard/stream?token=${token}`;
+
+    const es = new EventSource(url);
+    eventSourceRef.current = es;
+    es.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+        if (data.type === "REFRESH") {
+          fetchStats();
+        } else {
+          setStats(data);
+        }
+      } catch {}
+    };
+
+    es.onerror = () => {
+      es.close();
+      eventSourceRef.current = null;
+    };
   }, [signed]);
 
   useEffect(() => {
@@ -82,17 +107,18 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
   }, [fetchStats]);
 
   const openDiaries = user?.notificationPreferences?.newLogAlert
-    ? stats?.kpis.driversOnTrip ?? 0
+    ? stats?.kpis?.driversOnTrip ?? 0
     : 0;
 
   const maintenance = user?.notificationPreferences?.maintenanceAlert
-    ? stats?.maintenanceAlerts.length ?? 0
+    ? stats?.maintenanceAlerts?.length ?? 0
+    : 0;
+
+  const cnhCount = user?.notificationPreferences?.maintenanceAlert
+    ? stats?.cnhAlerts?.length ?? 0
     : 0;
   const maintenanceVehicles = stats?.maintenanceAlerts ?? [];
 
-  const cnhCount = user?.notificationPreferences?.maintenanceAlert
-    ? stats?.cnhAlerts.length ?? 0
-    : 0;
   return (
     <NotificationContext.Provider
       value={{

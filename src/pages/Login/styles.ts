@@ -93,13 +93,15 @@ export const InputWrapper = styled.div`
   input {
     width: 100%;
     padding: 12px 16px;
-    background-color: #000;
+    background-color: ${(props) =>
+      props.theme.colors.background}; // 👈 era #000
     border: 1px solid ${(props) => props.theme.colors.border};
     border-radius: 8px;
     font-size: 14px;
     color: ${(props) => props.theme.colors.text};
     outline: none;
     transition: all 0.2s;
+    box-sizing: border-box;
 
     &:focus {
       border-color: ${(props) => props.theme.colors.primary};
@@ -107,11 +109,32 @@ export const InputWrapper = styled.div`
     }
 
     &::placeholder {
-      color: #3f3f46;
+      color: ${(props) => props.theme.colors.textMuted}; // 👈 era #3f3f46
     }
   }
 `;
 
+export const BotaoEntrar = styled.button`
+  background: ${(props) =>
+    props.theme.colors.primary}; // 👈 era theme.colors.text
+  color: #ffffff; // 👈 sempre branco
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover:not(:disabled) {
+    opacity: 0.85;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+`;
 export const IconButton = styled.button`
   position: absolute;
   right: 12px;
@@ -127,26 +150,6 @@ export const IconButton = styled.button`
     color: ${(props) => props.theme.colors.primary};
   }
 `;
-
-export const BotaoEntrar = styled.button`
-  background: ${(props) => props.theme.colors.text};
-  color: ${(props) => props.theme.colors.textDark};
-  padding: 14px;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  transition: all 0.2s;
-
-  &:hover {
-    background: #e4e4e7;
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-`;
-
 export const ErrorMsg = styled.span`
   color: ${(props) => props.theme.colors.danger};
   font-size: 12px;

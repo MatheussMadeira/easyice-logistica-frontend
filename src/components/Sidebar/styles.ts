@@ -50,6 +50,12 @@ export const Nav = styled.nav`
   display: flex;
   flex-direction: column;
   gap: 8px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  &::-webkit-scrollbar {
+    width: 0;
+  }
+  scrollbar-width: none;
 `;
 export const Badge = styled.span`
   margin-left: auto;

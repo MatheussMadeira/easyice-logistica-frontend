@@ -48,7 +48,7 @@ export function DriversPage() {
     role: d.role,
     cnhType: "",
     cnhExpiry: "",
-    dailyAllowanceValue: d.dailyAllowanceValue.toString(),
+    dailyAllowanceValue: d.dailyAllowanceValue?.toString() ?? "0",
   }));
 
   // ── Derivações ──────────────────────────────

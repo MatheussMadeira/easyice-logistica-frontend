@@ -9,6 +9,11 @@ export interface VehicleFormData {
   maintenanceIntervalKm: string;
   concludeMaintenance: string;
   maintenanceOverride: string;
+  hasHorimetro: string;
+  currentHorimetro: string;
+  nextMaintenanceHorimetro: string;
+  concludeMaintenanceHorimetro: string;
+  horimetroInterval: string; 
 }
 
 export const getVehicleFormFields = (
@@ -55,7 +60,31 @@ export const getVehicleFormFields = (
       required: true,
       halfWidth: true,
     }),
-
+    field("hasHorimetro", {
+      label: "Possui Horímetro?",
+      type: "select",
+      halfWidth: true,
+      options: [
+        { label: "Não", value: "false" },
+        { label: "Sim", value: "true" },
+      ],
+    }),
+    ...(formData.hasHorimetro === "true"
+      ? [
+          field("currentHorimetro", {
+            label: "Horímetro Atual (horas)",
+            type: "number",
+            placeholder: "Ex: 1250",
+            halfWidth: true,
+          }),
+          field("nextMaintenanceHorimetro", {
+            label: "Próxima Manutenção (horas)",
+            type: "number",
+            placeholder: "Ex: 1500",
+            halfWidth: true,
+          }),
+        ]
+      : []),
     field("nextMaintenanceKm", {
       label: "KM da Próxima Revisão",
       type: "number",
@@ -63,7 +92,29 @@ export const getVehicleFormFields = (
       required: true,
       halfWidth: true,
     }),
-
+    ...(editingVehicle?.status === "MANUTENCAO" && editingVehicle?.hasHorimetro
+      ? [
+          field("concludeMaintenanceHorimetro", {
+            label: "✅ Concluir Manutenção de Horímetro?",
+            type: "select",
+            halfWidth: true,
+            options: [
+              { label: "Não", value: "false" },
+              { label: "Sim — Definir próximo intervalo", value: "true" },
+            ],
+          }),
+          ...(formData.concludeMaintenanceHorimetro === "true"
+            ? [
+                field("horimetroInterval", {
+                  label: "Intervalo até próxima (horas)",
+                  type: "number",
+                  placeholder: "Ex: 250",
+                  halfWidth: true,
+                }),
+              ]
+            : []),
+        ]
+      : []),
     ...(editingVehicle?.status === "MANUTENCAO"
       ? [
           field("concludeMaintenance", {

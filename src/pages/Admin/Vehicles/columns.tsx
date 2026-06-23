@@ -13,9 +13,12 @@ export interface Vehicle {
   currentKm: number;
   nextMaintenanceKm: number;
   maintenanceIntervalKm: number;
-  maintenanceOverride: boolean; 
+  maintenanceOverride: boolean;
   status: "DISPONIVEL" | "EM_ROTA" | "MANUTENCAO";
   active: boolean;
+  hasHorimetro: boolean;
+  currentHorimetro: number;
+  nextMaintenanceHorimetro: number;
 }
 
 const statusBadge = createBadgeRenderer<Vehicle["status"]>({

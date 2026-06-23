@@ -8,6 +8,7 @@ export interface OSFormData {
   executorId: string;
   prioridade: string;
   descricao: string;
+  periodicidadeHorimetro?: string;
 }
 
 export const DEFAULT_OS_FORM: OSFormData = {
@@ -16,6 +17,7 @@ export const DEFAULT_OS_FORM: OSFormData = {
   executorId: "",
   prioridade: "NORMAL",
   descricao: "",
+  periodicidadeHorimetro: "",
 };
 
 export const getOSFormFields = (
@@ -23,7 +25,14 @@ export const getOSFormFields = (
   setFormData: (d: OSFormData) => void,
   vehicles: Vehicle[],
   admins: { _id: string; name: string }[],
-  maintenanceItems: { _id: string; description: string; vehicleId: any }[] // 👈
+  maintenanceItems: {
+    _id: string;
+    description: string;
+    vehicleId: any;
+    periodicityKm?: number;
+    periodicityDays?: number;
+    periodicityHorimetro?: number;
+  }[]
 ): Field[] => [
   {
     name: "veiculoId",
@@ -89,8 +98,28 @@ export const getOSFormFields = (
                 (m) =>
                   String(m.vehicleId?._id ?? m.vehicleId) === formData.veiculoId
               )
-              .map((m) => ({ label: m.description, value: m.description })),
-            onChange: (v: string) => setFormData({ ...formData, descricao: v }),
+              .map((m) => ({
+                label: `${m.description}${
+                  (m?.periodicityHorimetro ?? 0) > 0 
+                    ? ` — a cada ${m.periodicityHorimetro}h`
+                    : (m?.periodicityKm ?? 0) > 0 
+                    ? ` — a cada ${m.periodicityKm}km`
+                    : (m?.periodicityDays ?? 0) > 0 
+                    ? ` — a cada ${m.periodicityDays} dias`
+                    : ""
+                }`,
+                value: m._id,
+              })),
+            onChange: (id: string) => {
+              const item = maintenanceItems.find((m) => m._id === id);
+              setFormData({
+                ...formData,
+                descricao: item?.description ?? id,
+                periodicidadeHorimetro: item?.periodicityHorimetro
+                  ? item.periodicityHorimetro.toString()
+                  : "",
+              });
+            },
           },
         ]
       : [
@@ -136,7 +165,8 @@ export const DEFAULT_OS_UPDATE: OSUpdateFormData = {
   relatorioFinal: "",
   valorPecas: "0",
   valorMaoDeObra: "0",
-  pecasUtilizadas: "", // 👈
+  pecasUtilizadas: "",
+
   dataFechamento: new Date().toISOString().slice(0, 10),
 };
 

@@ -238,8 +238,8 @@ export const Footer = styled.div`
   flex-shrink: 0;
 
   button {
-    background: ${({ theme }) => theme.colors.text};
-    color: ${({ theme }) => theme.colors.textDark};
+    background: ${(props) => props.theme.colors.primary};
+    color: #ffffff;
     border: none;
     padding: 10px 24px;
     border-radius: 8px;

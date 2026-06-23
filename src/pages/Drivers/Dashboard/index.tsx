@@ -83,6 +83,7 @@ export function DriverDashboard() {
   const [addExpenseModal, setAddExpenseModal] = useState(false);
   const [closeModal, setCloseModal] = useState(false);
   const [cancelConfirm, setCancelConfirm] = useState(false);
+  const [horimetroEnd, setHorimetroEnd] = useState("");
 
   const [diaryForm, setDiaryForm] = useState({
     vehicleId: "",
@@ -126,6 +127,7 @@ export function DriverDashboard() {
     });
     return data.url;
   };
+  const veiculoTemHorimetro = activeDiary?.vehicleId?.hasHorimetro ?? false;
 
   const handleOpenDiary = async (e: FormEvent) => {
     e.preventDefault();
@@ -179,9 +181,21 @@ export function DriverDashboard() {
   const handleCloseDiary = async (e: FormEvent) => {
     e.preventDefault();
     if (!activeDiary) return;
-    await closeDiary(activeDiary._id, Number(kmEnd));
+
+    if (veiculoTemHorimetro && !horimetroEnd) {
+      Toast.fire({ icon: "warning", title: "Informe o horímetro final!" });
+      return;
+    }
+
+    await closeDiary(
+      activeDiary._id,
+      Number(kmEnd),
+      undefined,
+      veiculoTemHorimetro ? Number(horimetroEnd) : undefined
+    );
     setCloseModal(false);
     setKmEnd("");
+    setHorimetroEnd("");
   };
 
   // ── Handler OS ────────────────────────────────────
@@ -472,8 +486,23 @@ export function DriverDashboard() {
             value: kmEnd,
             required: true,
             placeholder: `Maior que ${renderKm(activeDiary?.kmStart ?? 0)}`,
-            onChange: (val) => setKmEnd(val),
+            onChange: (val: string) => setKmEnd(val),
           },
+          ...(veiculoTemHorimetro
+            ? [
+                {
+                  name: "horimetroEnd",
+                  label: "Horímetro Final (horas)",
+                  type: "number",
+                  value: horimetroEnd,
+                  required: true,
+                  placeholder: `Atual: ${
+                    activeDiary?.vehicleId?.currentHorimetro ?? 0
+                  }h`,
+                  onChange: (val: string) => setHorimetroEnd(val),
+                },
+              ]
+            : []),
         ]}
       />
 
